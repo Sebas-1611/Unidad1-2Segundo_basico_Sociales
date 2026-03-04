@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio: Investigación Social</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-gray-400-rgb: 119, 124, 124;
+            
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: rgba(19, 52, 59, 1);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-20);
+        }
+
+        header {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--space-24);
+            text-align: center;
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-24);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: var(--space-8);
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-24);
+            flex-wrap: wrap;
+            background: var(--color-surface);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .tab-btn {
+            padding: var(--space-12) var(--space-20);
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+        }
+
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-surface);
+            border-radius: 4px;
+            margin-bottom: var(--space-24);
+            overflow: hidden;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .accordion-item {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-16);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: var(--space-16);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background: rgba(var(--color-teal-500-rgb), 0.05);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 var(--space-16);
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 5000px;
+            padding: 0 var(--space-16) var(--space-16);
+        }
+
+        .flashcard {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-16);
+            cursor: pointer;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .flashcard.flipped {
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+        }
+
+        .flashcard-front, .flashcard-back {
+            display: none;
+        }
+
+        .flashcard-front.active, .flashcard-back.active {
+            display: block;
+        }
+
+        .flashcard-label {
+            position: absolute;
+            top: var(--space-8);
+            right: var(--space-8);
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .quiz-question {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-20);
+        }
+
+        .quiz-options {
+            margin-top: var(--space-16);
+        }
+
+        .quiz-option {
+            display: block;
+            padding: var(--space-12);
+            margin-bottom: var(--space-8);
+            background: var(--color-background);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--color-primary);
+            background: rgba(var(--color-teal-500-rgb), 0.05);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--color-primary);
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .btn {
+            padding: var(--space-12) var(--space-24);
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quiz-result {
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-top: var(--space-20);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--color-text);
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .concept-box {
+            background: rgba(var(--color-teal-500-rgb), 0.05);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--space-16);
+            margin: var(--space-16) 0;
+            border-radius: var(--radius-base);
+        }
+
+        .list-item {
+            margin-bottom: var(--space-8);
+            padding-left: var(--space-20);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-16) 0;
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: var(--space-12);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        th {
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+            font-weight: 600;
+        }
+
+        .flashcard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-16);
+        }
+
+        .flashcard-counter {
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-12);
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Guía de Estudio: Investigación Social</h1>
+            <p>Estudio Interactivo y Completo</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('content')">📖 Contenido</button>
+            <button class="tab-btn" onclick="switchTab('flashcards')">🎴 Flashcards</button>
+            <button class="tab-btn" onclick="switchTab('quiz')">✅ Cuestionario</button>
+        </div>
+
+        <!-- Contenido de estudio -->
+        <div id="content" class="tab-content active">
+            <h2 class="section-title">Unidad 1: Fundamentos de la Investigación Social</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1.1 La Investigación y sus Tipos</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h3>¿Qué es la investigación?</h3>
+                    <p>La investigación es un <strong>proceso estructurado, objetivo y analítico</strong> cuyo fin es la comprensión de la realidad a través de una serie de métodos, técnicas e instrumentos que son aplicados de forma sistemática.</p>
+
+                    <h4>Investigación Cualitativa</h4>
+                    <p><strong>Definición:</strong> Busca explicar y describir los motivos que originan determinados comportamientos en los seres humanos.</p>
+                    
+                    <div class="concept-box">
+                        <strong>Características principales:</strong>
+                        <ul>
+                            <li class="list-item">Sus elementos no pueden ser cuantificados</li>
+                            <li class="list-item">Describe cualidades de las situaciones, fenómenos y sujetos</li>
+                            <li class="list-item">Toma en cuenta conceptos abstractos como sentimientos y emociones</li>
+                            <li class="list-item">Necesita cercanía con las personas para comprender el fenómeno social</li>
+                            <li class="list-item">Existe una fuerte relación entre el investigador y el sujeto</li>
+                        </ul>
+                    </div>
+
+                    <h4>Investigación Cuantitativa</h4>
+                    <p><strong>Definición:</strong> Examina los hechos a través de datos estadísticos mediante instrumentos de medición cuantitativos.</p>
+                    
+                    <div class="concept-box">
+                        <strong>Tipos de investigación cuantitativa:</strong>
+                        <ul>
+                            <li class="list-item"><strong>Descriptiva:</strong> Identifica la relación entre los diferentes factores estudiados</li>
+                            <li class="list-item"><strong>Analítica:</strong> Comprueba o niega una hipótesis y sus variables</li>
+                            <li class="list-item"><strong>Experimental:</strong> Las variables pueden ser manipuladas a través de grupos de control y estudio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1.2 Etapas de una Investigación</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Una investigación requiere del seguimiento de 8 etapas:</p>
+                    <ol>
+                        <li class="list-item"><strong>Problema:</strong> Se plantea un problema de investigación a través de preguntas</li>
+                        <li class="list-item"><strong>Objetivos:</strong> Se establecen los objetivos y se justifica el propósito</li>
+                        <li class="list-item"><strong>Fuentes de información:</strong> Se consultan y recopilan datos de bibliotecas, internet, etc.</li>
+                        <li class="list-item"><strong>Hipótesis:</strong> Se formula un enunciado declarativo debatible</li>
+                        <li class="list-item"><strong>Método:</strong> Se elige según el tema de investigación</li>
+                        <li class="list-item"><strong>Recopilación de datos:</strong> Se aplican instrumentos como encuestas y entrevistas</li>
+                        <li class="list-item"><strong>Procesamiento:</strong> Se tabula la información estadísticamente</li>
+                        <li class="list-item"><strong>Informe:</strong> Se presentan conclusiones y recomendaciones</li>
+                    </ol>
+
+                    <div class="concept-box">
+                        <strong>Ejemplo de hipótesis:</strong>
+                        <p>"La mayoría de personas mayores de 60 años que viven en el occidente de Guatemala no utiliza internet."</p>
+                        <p><strong>Variables:</strong> 1) Personas mayores de 60 años del occidente de Guatemala, 2) Utilización de internet</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1.3 Metodología de la Investigación</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>Diferencias clave:</h4>
+                    <table>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Definición</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Método</strong></td>
+                            <td>Forma general de realizar la investigación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Técnica</strong></td>
+                            <td>Procedimiento específico para aplicar el método</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Instrumento</strong></td>
+                            <td>Herramienta concreta para recopilar datos</td>
+                        </tr>
+                    </table>
+
+                    <div class="concept-box">
+                        <strong>Ejemplos de instrumentos:</strong>
+                        <ul>
+                            <li class="list-item">Cuestionarios y notas de campo</li>
+                            <li class="list-item">Anecdotarios y fichas de observación</li>
+                            <li class="list-item">Fotografías, audios y videos</li>
+                            <li class="list-item">Historias de vida</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1.4 Métodos de Investigación Social</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <table>
+                        <tr>
+                            <th>Método</th>
+                            <th>Enfoque</th>
+                            <th>Instrumentos</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Etnografía</strong></td>
+                            <td>Cultura de grupos sociales</td>
+                            <td>Notas de campo, observación participante</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fenomenología</strong></td>
+                            <td>Experiencias individuales</td>
+                            <td>Grabaciones, anecdotarios</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Etnometodología</strong></td>
+                            <td>Prácticas grupales cotidianas</td>
+                            <td>Videos, audios de diálogos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Método Biográfico</strong></td>
+                            <td>Testimonios personales</td>
+                            <td>Diarios, historias de vida</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1.5 Ética de la Investigación Social</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>Principios básicos para la protección de participantes:</h4>
+                    <ol>
+                        <li class="list-item"><strong>Utilidad:</strong> La investigación debe generar bienestar para los sujetos</li>
+                        <li class="list-item"><strong>Consentimiento voluntario:</strong> Los sujetos deben decidir libremente su participación</li>
+                        <li class="list-item"><strong>Calidad y confiabilidad:</strong> Emplear métodos apropiados</li>
+                        <li class="list-item"><strong>Equidad:</strong> Seleccionar participantes con imparcialidad</li>
+                        <li class="list-item"><strong>Evaluación independiente:</strong> Revisión por personas independientes</li>
+                    </ol>
+
+                    <div class="concept-box">
+                        <strong>Fundamentos históricos:</strong>
+                        <ul>
+                            <li class="list-item"><strong>1947 - Código de Núremberg:</strong> Consentimiento voluntario del sujeto</li>
+                            <li class="list-item"><strong>1968 - Declaración de Helsinki:</strong> Intereses del ser humano tienen prioridad</li>
+                            <li class="list-item"><strong>1978 - Informe Belmont:</strong> Autonomía, beneficencia y justicia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 32px;">Unidad 2: Métodos Específicos de Investigación</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2.1 El Método Etnográfico</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Definición:</strong> Recolección sistematizada de información a partir de la observación de las costumbres y tradiciones de un grupo humano.</p>
+
+                    <h4>Observación Participante</h4>
+                    <p>Técnica principal que consiste en la intensa y prolongada interacción con los miembros de una comunidad.</p>
+
+                    <table>
+                        <tr>
+                            <th>Ventajas</th>
+                            <th>Desventajas</th>
+                        </tr>
+                        <tr>
+                            <td>Único método que no se basa en escritos</td>
+                            <td>Demanda mucho tiempo de inmersión</td>
+                        </tr>
+                        <tr>
+                            <td>Abarca todos los momentos de la vida cotidiana</td>
+                            <td>Puede perturbar la privacidad del grupo</td>
+                        </tr>
+                        <tr>
+                            <td>Se experimenta de primera mano</td>
+                            <td>Las personas modifican su comportamiento</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2.2 La Fotografía como Documentación</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>Rasgos de la fotografía social:</h4>
+                    <ol>
+                        <li class="list-item"><strong>Carácter documental:</strong> Representa la realidad con exactitud</li>
+                        <li class="list-item"><strong>Valor histórico:</strong> Registra la evolución de la sociedad</li>
+                        <li class="list-item"><strong>Capacidad persuasiva:</strong> Modifica modelos de pensamiento</li>
+                        <li class="list-item"><strong>Arma de lucha:</strong> Mejora condiciones de vida</li>
+                        <li class="list-item"><strong>Prueba irrefutable:</strong> Las imágenes no se pueden contradecir</li>
+                    </ol>
+
+                    <div class="concept-box">
+                        <strong>CIRMA - Fototeca Guatemala:</strong>
+                        <ul>
+                            <li class="list-item">Fundada en 1979</li>
+                            <li class="list-item">Más de 1 millón de fotografías</li>
+                            <li class="list-item">222 colecciones fotográficas</li>
+                            <li class="list-item">Fotografías desde 1850 hasta la actualidad</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2.3 Los Mapas y la Cartografía</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>Tipos de mapas:</h4>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Características</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Topográficos</strong></td>
+                            <td>Representan características de la superficie terrestre (montañas, ríos, carreteras)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temáticos</strong></td>
+                            <td>Incluyen descripciones de fenómenos (clima, vegetación, uso del suelo)</td>
+                        </tr>
+                    </table>
+
+                    <h4>Principios cartográficos:</h4>
+                    <ol>
+                        <li class="list-item"><strong>Simbolización:</strong> Uso de símbolos geométricos e icónicos</li>
+                        <li class="list-item"><strong>Textos:</strong> Aportan detalle (tamaño mínimo 6 puntos)</li>
+                        <li class="list-item"><strong>Jerarquía visual:</strong> Resaltar el elemento principal</li>
+                        <li class="list-item"><strong>Leyenda:</strong> Explica el significado de los símbolos</li>
+                        <li class="list-item"><strong>Curvas de nivel:</strong> Representan irregularidades del relieve</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2.4 El Método Histórico</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Definición:</strong> Conjunto de procedimientos para reconstruir y analizar un suceso histórico, establecer sus causas y explicar su desarrollo.</p>
+
+                    <h4>Etapas de la investigación histórica:</h4>
+                    <ol>
+                        <li class="list-item"><strong>Identificar y formular un problema</strong> relacionado con un evento histórico</li>
+                        <li class="list-item"><strong>Identificar las fuentes</strong> que provean evidencia (primarias y secundarias)</li>
+                        <li class="list-item"><strong>Evaluar las fuentes</strong> y verificar su autenticidad</li>
+                        <li class="list-item"><strong>Formular conclusiones</strong> que respondan al problema planteado</li>
+                    </ol>
+
+                    <div class="concept-box">
+                        <strong>Tipos de fuentes:</strong>
+                        <ul>
+                            <li class="list-item"><strong>Primarias:</strong> Carecen de alteraciones en su contenido (mayor credibilidad)</li>
+                            <li class="list-item"><strong>Secundarias:</strong> Interpretaciones de diversos autores</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2.5 Historia Oral y Entrevista Focalizada</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>Historia Oral</h4>
+                    <p>Utilización y análisis de testimonios orales para reconstruir hechos históricos mediante entrevistas, audios, videos, biografías y autobiografías.</p>
+
+                    <h4>Entrevista Focalizada</h4>
+                    <p>Entrevista no estructurada donde el entrevistador enfoca su atención en ciertos temas específicos.</p>
+
+                    <div class="concept-box">
+                        <strong>Pasos para realizar una entrevista focalizada:</strong>
+                        <ol>
+                            <li class="list-item">Identificar a los sujetos históricos</li>
+                            <li class="list-item">Analizar la situación y formular hipótesis</li>
+                            <li class="list-item">Formular una pauta de entrevista</li>
+                            <li class="list-item">Conocer el contexto histórico</li>
+                            <li class="list-item">Considerar elementos del contexto del entrevistado</li>
+                            <li class="list-item">Realizar la entrevista</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2.6 Estudio de Casos</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Definición:</strong> Proceso para organizar los aspectos importantes de una experiencia compleja con el propósito de comprender su desarrollo y resultados.</p>
+
+                    <h4>Fases de un estudio de casos:</h4>
+                    <ol>
+                        <li class="list-item"><strong>Identificación y diseño:</strong> Descripción, objetivo, preguntas e instrumentos</li>
+                        <li class="list-item"><strong>Recopilación de información:</strong> Identificación de fuentes y aplicación de instrumentos</li>
+                        <li class="list-item"><strong>Análisis de la información:</strong> Seleccionar, clasificar, tabular y graficar datos</li>
+                        <li class="list-item"><strong>Conclusiones y recomendaciones:</strong> Responder al objetivo del estudio</li>
+                        <li class="list-item"><strong>Redacción del informe:</strong> Adaptar al nivel de los destinatarios</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 32px;">Unidad 3: Tecnología en la Investigación</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3.1 Tecnologías al Servicio de la Ciencia</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>5 Herramientas tecnológicas principales:</h4>
+                    <ol>
+                        <li class="list-item"><strong>Buscadores:</strong> Google enlaza con páginas web relacionadas con palabras clave</li>
+                        <li class="list-item"><strong>Bibliotecas virtuales:</strong> Acceso a documentos desde cualquier parte (Miguel de Cervantes, Patrimonio Iberoamericano)</li>
+                        <li class="list-item"><strong>Foros:</strong> Compartir información, exponer dudas e intercambiar datos</li>
+                        <li class="list-item"><strong>Grupos de discusión virtual:</strong> Videoconferencias, audioconferencias, plataformas digitales</li>
+                        <li class="list-item"><strong>Entrevistas en línea:</strong> Zoom y Meet para entrevistar personas en zonas remotas</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3.2 El Uso Crítico de Internet</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <h4>Tipos de fuentes de información:</h4>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Definición</th>
+                            <th>Credibilidad</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Primarias</strong></td>
+                            <td>Se originan en el momento del hecho</td>
+                            <td>Alta</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Secundarias</strong></td>
+                            <td>Análisis e interpretaciones de primarias</td>
+                            <td>Media</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Terciarias</strong></td>
+                            <td>Información generalizada</td>
+                            <td>Baja (punto de partida)</td>
+                        </tr>
+                    </table>
+
+                    <div class="concept-box">
+                        <strong>Cómo identificar noticias falsas (fake news):</strong>
+                        <ul>
+                            <li class="list-item">Leer el artículo completo, no solo el título</li>
+                            <li class="list-item">Verificar la fuente</li>
+                            <li class="list-item">Comparar con información de otros sitios</li>
+                            <li class="list-item">Utilizar páginas confiables: Scielo, Redalyc, Dialnet, sitios .edu</li>
+                        </ul>
+                    </div>
+
+                    <h4>Conceptos importantes:</h4>
+                    <p><strong>Clickbait:</strong> Encabezados sensacionalistas para atraer clics, provocando pérdida de tiempo.</p>
+                    <p><strong>Infodemia:</strong> Aumento masivo de información en un lapso corto, dificultando encontrar datos confiables.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards -->
+        <div id="flashcards" class="tab-content">
+            <h2 class="section-title">🎴 Flashcards de Repaso</h2>
+            
+            <div class="flashcard-nav">
+                <button class="btn" onclick="prevFlashcard()">← Anterior</button>
+                <span class="flashcard-counter" id="flashcardCounter">1 / 24</span>
+                <button class="btn" onclick="nextFlashcard()">Siguiente →</button>
+            </div>
+
+            <div id="flashcardContainer"></div>
+        </div>
+
+        <!-- Cuestionario -->
+        <div id="quiz" class="tab-content">
+            <h2 class="section-title">✅ Cuestionario de Práctica</h2>
+            <p style="margin-bottom: 24px;">Selecciona la respuesta correcta para cada pregunta:</p>
+            
+            <div id="quizContainer"></div>
+            
+            <button class="btn" onclick="checkQuiz()" style="margin-top: 24px;">Verificar Respuestas</button>
+            <button class="btn" onclick="resetQuiz()" style="margin-top: 24px; margin-left: 12px; background: var(--color-text-secondary);">Reiniciar</button>
+            
+            <div id="quizResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data para flashcards
+        const flashcards = [
+            { q: "¿Qué es la investigación?", a: "Un proceso estructurado, objetivo y analítico cuyo fin es la comprensión de la realidad a través de métodos, técnicas e instrumentos aplicados de forma sistemática." },
+            { q: "¿Cuál es la diferencia principal entre investigación cualitativa y cuantitativa?", a: "La cualitativa busca explicar motivos y describe cualidades (no cuantificables), mientras la cuantitativa examina hechos a través de datos estadísticos (cuantificables)." },
+            { q: "¿Cuáles son las 8 etapas de una investigación?", a: "1) Problema, 2) Objetivos, 3) Fuentes de información, 4) Hipótesis, 5) Método, 6) Recopilación de datos, 7) Procesamiento de información, 8) Informe." },
+            { q: "¿Qué es una hipótesis?", a: "Un enunciado declarativo que se presenta como planteamiento debatible. La investigación busca descubrir si es falso o verdadero." },
+            { q: "Diferencia entre método, técnica e instrumento.", a: "Método = forma general de investigar; Técnica = procedimiento específico; Instrumento = herramienta concreta para recopilar datos." },
+            { q: "¿Cuáles son los 4 métodos de investigación social?", a: "Etnografía, fenomenología, etnometodología y método biográfico." },
+            { q: "¿Qué estudia la etnografía?", a: "La cultura y el modo de vida de una sociedad como grupo, enfocándose en el conocimiento y prácticas acumuladas a través de su historia." },
+            { q: "¿Cuáles son los 5 principios básicos de protección de participantes?", a: "1) Utilidad de la investigación, 2) Consentimiento voluntario, 3) Calidad y confiabilidad, 4) Equidad en selección, 5) Evaluación independiente." },
+            { q: "¿Qué es la observación participante?", a: "Técnica donde el investigador se sumerge en las actividades de una comunidad de forma completa, interactuando de manera intensa y prolongada con sus miembros." },
+            { q: "¿Qué son las notas de campo?", a: "Registro descriptivo de todo lo que el investigador observa, vive y experimenta durante el trabajo de campo (escritos, grabaciones, fotografías, diagramas)." },
+            { q: "¿Cuáles son los 5 rasgos de la fotografía social?", a: "1) Carácter documental, 2) Valor histórico, 3) Capacidad persuasiva, 4) Arma de lucha, 5) Prueba irrefutable." },
+            { q: "¿Qué es CIRMA y qué resguarda?", a: "Centro de Investigaciones Regionales de Mesoamérica. Resguarda la Fototeca Guatemala con más de 1 millón de fotografías desde 1850." },
+            { q: "Diferencia entre mapas topográficos y temáticos.", a: "Topográficos representan características de la superficie terrestre (montañas, ríos). Temáticos incluyen descripciones de fenómenos (clima, vegetación, uso del suelo)." },
+            { q: "¿Qué son las curvas de nivel?", a: "Líneas que representan los accidentes, irregularidades y forma del relieve terrestre, permitiendo conocer diferentes altitudes." },
+            { q: "¿Cuáles son las 4 etapas de la investigación histórica?", a: "1) Identificar y formular problema, 2) Identificar fuentes, 3) Evaluar y verificar autenticidad de fuentes, 4) Formular conclusiones." },
+            { q: "¿Qué es la historia oral?", a: "Utilización y análisis de testimonios orales para reconstruir hechos históricos mediante entrevistas, audios, videos, biografías y autobiografías." },
+            { q: "¿Qué es una entrevista focalizada?", a: "Entrevista no estructurada donde el entrevistador enfoca su atención en ciertos temas específicos para adentrarse en el estudio de un problema general." },
+            { q: "¿Cuáles son las 5 fases de un estudio de casos?", a: "1) Identificación y diseño, 2) Recopilación de información, 3) Análisis de información, 4) Conclusiones y recomendaciones, 5) Redacción del informe." },
+            { q: "¿Cuáles son los 4 tipos de observación?", a: "1) Participante, 2) No participante, 3) Estructurada, 4) No estructurada." },
+            { q: "¿Cuáles son las 5 herramientas tecnológicas principales?", a: "1) Buscadores, 2) Bibliotecas virtuales, 3) Foros, 4) Grupos de discusión virtual, 5) Entrevistas en línea." },
+            { q: "¿Cuáles son los 3 tipos de fuentes de información?", a: "Primarias (originadas en el momento del hecho), Secundarias (análisis e interpretaciones), Terciarias (información generalizada)." },
+            { q: "¿Cómo identificar una noticia falsa?", a: "Leer artículo completo (no solo título), verificar la fuente, comparar con otros sitios, usar páginas confiables (.edu, Scielo, Redalyc)." },
+            { q: "¿Qué es el clickbait?", a: "Técnica de crear encabezados sensacionalistas para incitar a dar clic y atraer visitas, provocando pérdida de tiempo sin valor práctico." },
+            { q: "¿Qué es infodemia?", a: "Aumento masivo de información en un lapso corto respecto a un tema particular, dificultando encontrar datos confiables (ejemplo: COVID-19)." }
+        ];
+
+        // Data para quiz
+        const quizQuestions = [
+            {
+                q: "¿Cuál de las siguientes NO es una característica de la investigación cualitativa?",
+                options: [
+                    "Describe cualidades de situaciones y fenómenos",
+                    "Genera leyes y patrones generalizables sobre una población completa",
+                    "Toma en cuenta sentimientos y emociones de los sujetos",
+                    "Necesita cercanía con las personas"
+                ],
+                correct: 1
+            },
+            {
+                q: "La investigación cuantitativa descriptiva tiene como objetivo:",
+                options: [
+                    "Manipular variables a través de grupos de control",
+                    "Identificar la relación entre los diferentes factores estudiados",
+                    "Comprobar o negar una hipótesis",
+                    "Generar teorías nuevas"
+                ],
+                correct: 1
+            },
+            {
+                q: "¿En qué etapa de la investigación se tabula la información de forma estadística?",
+                options: [
+                    "Recopilación de datos",
+                    "Hipótesis",
+                    "Procesamiento de la información",
+                    "Método"
+                ],
+                correct: 2
+            },
+            {
+                q: "El método que estudia determinadas situaciones sociales mediante el análisis de las actividades que realizan los individuos como grupo se llama:",
+                options: [
+                    "Etnografía",
+                    "Fenomenología",
+                    "Etnometodología",
+                    "Método biográfico"
+                ],
+                correct: 2
+            },
+            {
+                q: "¿Cuál de los siguientes documentos históricos estableció que los intereses del ser humano tienen prioridad sobre los intereses de la ciencia?",
+                options: [
+                    "Código de Núremberg (1947)",
+                    "Declaración de Helsinki (1968)",
+                    "Informe Belmont (1978)",
+                    "Declaración Universal de Derechos Humanos"
+                ],
+                correct: 1
+            },
+            {
+                q: "La técnica de observación en la que el investigador es solo un espectador pasivo se llama:",
+                options: [
+                    "Observación participante",
+                    "Observación no participante",
+                    "Observación estructurada",
+                    "Observación experimental"
+                ],
+                correct: 1
+            },
+            {
+                q: "¿Qué institución guatemalteca resguarda la Fototeca Guatemala con más de 1 millón de fotografías?",
+                options: [
+                    "FLACSO",
+                    "CIRMA",
+                    "USAC",
+                    "Ministerio de Cultura"
+                ],
+                correct: 1
+            },
+            {
+                q: "Los mapas que representan fenómenos como clima, vegetación y uso del suelo se llaman:",
+                options: [
+                    "Mapas topográficos",
+                    "Mapas físicos",
+                    "Mapas temáticos",
+                    "Mapas políticos"
+                ],
+                correct: 2
+            },
+            {
+                q: "En cartografía, el color azul se utiliza principalmente para representar:",
+                options: [
+                    "Localidades y pueblos",
+                    "Bosques y parques naturales",
+                    "Objetos hidrográficos como ríos y lagos",
+                    "Carreteras principales"
+                ],
+                correct: 2
+            },
+            {
+                q: "¿Cuál es la primera etapa de un estudio de casos?",
+                options: [
+                    "Recopilación de información",
+                    "Identificación y diseño",
+                    "Análisis de la información",
+                    "Formulación de conclusiones"
+                ],
+                correct: 1
+            },
+            {
+                q: "Las fuentes de información que se originan en el momento de un hecho o son registradas por testigos se llaman:",
+                options: [
+                    "Fuentes secundarias",
+                    "Fuentes terciarias",
+                    "Fuentes primarias",
+                    "Fuentes bibliográficas"
+                ],
+                correct: 2
+            },
+            {
+                q: "¿Qué técnica de internet consiste en crear encabezados sensacionalistas para atraer clics?",
+                options: [
+                    "Infodemia",
+                    "Fake news",
+                    "Clickbait",
+                    "Spam"
+                ],
+                correct: 2
+            },
+            {
+                q: "La diferencia principal entre método y técnica es:",
+                options: [
+                    "El método es más general y la técnica es más específica",
+                    "El método es cuantitativo y la técnica cualitativa",
+                    "El método es teórico y la técnica práctica",
+                    "No hay diferencia, son sinónimos"
+                ],
+                correct: 0
+            },
+            {
+                q: "¿Cuántas fotografías aproximadamente resguarda la Fototeca Guatemala de CIRMA?",
+                options: [
+                    "500,000",
+                    "1 millón",
+                    "2 millones",
+                    "5 millones"
+                ],
+                correct: 1
+            },
+            {
+                q: "El consentimiento voluntario en investigación significa:",
+                options: [
+                    "Los participantes deben firmar un documento legal",
+                    "Los participantes deben ser informados de beneficios, riesgos y decidir libremente",
+                    "Los participantes deben ser pagados por su participación",
+                    "Los participantes no pueden retirarse una vez iniciada la investigación"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentFlashcard = 0;
+        let quizAnswers = [];
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            updateProgress();
+        }
+
+        // Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+            
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+            
+            updateProgress();
+        }
+
+        // Flashcards
+        function renderFlashcards() {
+            const container = document.getElementById('flashcardContainer');
+            const card = flashcards[currentFlashcard];
+            
+            container.innerHTML = `
+                <div class="flashcard" onclick="flipFlashcard(this)">
+                    <span class="flashcard-label">Clic para voltear</span>
+                    <div class="flashcard-front active">
+                        <h3>Pregunta:</h3>
+                        <p>${card.q}</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <h3>Respuesta:</h3>
+                        <p>${card.a}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('flashcardCounter').textContent = `${currentFlashcard + 1} / ${flashcards.length}`;
+        }
+
+        function flipFlashcard(card) {
+            card.classList.toggle('flipped');
+            const front = card.querySelector('.flashcard-front');
+            const back = card.querySelector('.flashcard-back');
+            
+            front.classList.toggle('active');
+            back.classList.toggle('active');
+        }
+
+        function nextFlashcard() {
+            if (currentFlashcard < flashcards.length - 1) {
+                currentFlashcard++;
+                renderFlashcards();
+                updateProgress();
+            }
+        }
+
+        function prevFlashcard() {
+            if (currentFlashcard > 0) {
+                currentFlashcard--;
+                renderFlashcards();
+                updateProgress();
+            }
+        }
+
+        // Quiz
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            quizAnswers = new Array(quizQuestions.length).fill(null);
+            
+            container.innerHTML = quizQuestions.map((q, index) => `
+                <div class="quiz-question">
+                    <h4>Pregunta ${index + 1}:</h4>
+                    <p>${q.q}</p>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, optIndex) => `
+                            <label class="quiz-option" data-question="${index}" data-option="${optIndex}">
+                                <input type="radio" name="q${index}" value="${optIndex}" style="margin-right: 8px;" onchange="selectOption(${index}, ${optIndex})">
+                                ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            quizAnswers[questionIndex] = optionIndex;
+            
+            const question = document.querySelectorAll('.quiz-question')[questionIndex];
+            question.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+            question.querySelector(`[data-option="${optionIndex}"]`).classList.add('selected');
+            
+            updateProgress();
+        }
+
+        function checkQuiz() {
+            let correct = 0;
+            
+            quizQuestions.forEach((q, index) => {
+                const question = document.querySelectorAll('.quiz-question')[index];
+                const options = question.querySelectorAll('.quiz-option');
+                
+                options.forEach((opt, optIndex) => {
+                    opt.classList.remove('correct', 'incorrect');
+                    
+                    if (optIndex === q.correct) {
+                        opt.classList.add('correct');
+                    }
+                    
+                    if (quizAnswers[index] === optIndex && optIndex !== q.correct) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                if (quizAnswers[index] === q.correct) {
+                    correct++;
+                }
+            });
+            
+            const percentage = Math.round((correct / quizQuestions.length) * 100);
+            
+            document.getElementById('quizResult').innerHTML = `
+                <div class="quiz-result">
+                    <h3>Resultado del Cuestionario</h3>
+                    <p style="font-size: 2rem; margin: 16px 0;">${correct} / ${quizQuestions.length}</p>
+                    <p style="font-size: 1.2rem;">Porcentaje: ${percentage}%</p>
+                    <p style="margin-top: 12px;">${percentage >= 70 ? '¡Excelente trabajo! 🎉' : 'Sigue estudiando, ¡tú puedes! 💪'}</p>
+                </div>
+            `;
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quizResult').innerHTML = '';
+        }
+
+        // Progress bar
+        function updateProgress() {
+            let progress = 0;
+            
+            const activeTab = document.querySelector('.tab-content.active').id;
+            
+            if (activeTab === 'content') {
+                const openAccordions = document.querySelectorAll('.accordion-item.active').length;
+                const totalAccordions = document.querySelectorAll('.accordion-item').length;
+                progress = (openAccordions / totalAccordions) * 100;
+            } else if (activeTab === 'flashcards') {
+                progress = ((currentFlashcard + 1) / flashcards.length) * 100;
+            } else if (activeTab === 'quiz') {
+                const answered = quizAnswers.filter(a => a !== null).length;
+                progress = (answered / quizQuestions.length) * 100;
+            }
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFlashcards();
+            renderQuiz();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
